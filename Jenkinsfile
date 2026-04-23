@@ -1,15 +1,14 @@
 pipeline {
-    agent any
-    
-    tools {
-        jdk 'jdk17'
-        maven 'maven3'
+    agent {
+        docker {
+            image 'maven:3.9.9-eclipse-temurin-17'
+        }
     }
     
     stages {   
         stage('Compile') {
             steps {
-            sh 'mvn compile'
+                sh 'mvn compile'
             }
         }
         
